@@ -11,5 +11,5 @@
 
 ## 공통
 
-* 오류코드
+* [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/4.-%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C)
 * 디버깅
