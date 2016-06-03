@@ -106,7 +106,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ```
 
 ## Step 5 : 회전 관련 적용
-* 회전을 지원하면서 광고 뷰를 코드로 생성하는 경우 회전시 별도로 처리를 해주어야 한다.
+* 회전을 지원하면서 광고 뷰를 코드로 생성하는 경우 회전시 별도로 처리를 해주어야 한다. (광고뷰 위치 재설정)
 * 인터페이스 빌더를 통해 AutoLayout이 적용된 경우에는 넘어간다.
 
 **ViewController.swift**
@@ -131,7 +131,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ## 광고 이벤트 (옵션)
 * 광고 호출에 대한 콜백을 받을 수 있다.
 * ViewController.swift 에서 APAdViewDelegate 프로토콜을 선언해야 한다.
-* `setDelegate:` 메소드를 통해 델리게이트를 등록한다.
+* 광고뷰에 델리게이트를 등록한다.
 * 델리게이트의 모든 메소드는 optional 로 사용하지 않는다면 할당하지 않아도 된다.
 
 **ViewContorller.swift**
