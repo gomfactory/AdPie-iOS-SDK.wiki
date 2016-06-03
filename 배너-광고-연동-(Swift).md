@@ -35,14 +35,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ### 1. 코드를 통한 생성
 **ViewContorller.swift**
 ```swift
-    #import <UIKit/UIKit.h>
-    #import <AdPieSDK/AdPieSDK.h>
-
-    @interface ViewController : UIViewController <APAdViewDelegate>
-
-    @property (nonatomic) APAdView *adView;
-
-    @end
+   
 ```
 **ViewController.swift**
 ```swift
