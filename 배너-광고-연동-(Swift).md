@@ -106,8 +106,8 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ```
 
 ## Step 5 : 회전 관련 적용
-* 회전을 지원하면서 광고 뷰를 코드로 생성하는 경우 회전시 별도로 처리를 해주어야 한다. (Step 3_1)
-* 인터페이스 빌더를 통해 AutoLayout이 적용된 경우에는 넘어간다. 
+* 회전을 지원하면서 광고 뷰를 코드로 생성하는 경우 회전시 별도로 처리를 해주어야 한다.
+* 인터페이스 빌더를 통해 AutoLayout이 적용된 경우에는 넘어간다.
 
 **ViewController.swift**
 ```swift
