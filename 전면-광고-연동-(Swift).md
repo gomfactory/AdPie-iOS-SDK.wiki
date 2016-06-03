@@ -47,7 +47,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             ...
         
             // Slot ID 입력 (Interstitial)
-            interstitial = APInterstitial(slotId: "573430057174ea39844cac16")
+            interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
             // 광고 요청
             interstitial.load()
        }
