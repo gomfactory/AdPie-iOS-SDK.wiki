@@ -47,7 +47,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             
             ...
         
-            // Slot ID 입력 (Interstitial)
+            // Slot ID 입력
             self.interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
             // 델리게이트 등록
             self.interstitial.delegate = self
