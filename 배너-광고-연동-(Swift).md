@@ -17,6 +17,7 @@
 
         func application(application: UIApplication, didFinishLaunchingWithOptions 
 launchOptions: [NSObject: AnyObject]?) -> Bool {
+
             // SDK 초기화
             AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
         
@@ -43,6 +44,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
         override func viewDidLoad() {
 
             ...
+
             // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
             let bannerSize = CGSizeMake(self.view.bounds.width, 50)
         
@@ -92,6 +94,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 **ViewContorller.swift**
 ```swift
     override func viewDidLoad() {
+
         ...
         
         // Slot ID 입력 (Banner)
@@ -140,6 +143,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
         override func viewDidLoad() {
         
             ....
+
             // 델리게이트 등록
             self.adView.delegate = self
         }
