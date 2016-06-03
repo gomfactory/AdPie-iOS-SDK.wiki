@@ -41,8 +41,12 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
         var adView: APAdView!
     
         override func viewDidLoad() {
+
+            ...
+            // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
             let bannerSize = CGSizeMake(self.view.bounds.width, 50)
         
+            // 하단에 위치할 경우
             let originX = (self.view.bounds.size.width - bannerSize.width) / 2
             let originY = self.view.bounds.size.height - bannerSize.height
         
