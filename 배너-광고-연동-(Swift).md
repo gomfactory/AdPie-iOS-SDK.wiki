@@ -58,7 +58,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
     import UIKit
     import AdPieSDK
 
-    class ViewController: UIViewController, APAdViewDelegate, APInterstitialDelegate {
+    class ViewController: UIViewController, APAdViewDelegate {
 
         @IBOutlet weak var adView: APAdView!
 
