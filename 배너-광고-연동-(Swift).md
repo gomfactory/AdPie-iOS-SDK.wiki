@@ -33,7 +33,23 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ### 1. 코드를 통한 생성
 **ViewContorller.swift**
 ```swift
-   
+```swift
+    import UIKit
+    import AdPieSDK
+
+    class ViewController: UIViewController, APAdViewDelegate {
+
+        var adView: APAdView!
+    
+        override func viewDidLoad() {
+            let bannerSize = CGSizeMake(self.view.bounds.width, 50)
+        
+            let originX = (self.view.bounds.size.width - bannerSize.width) / 2
+            let originY = self.view.bounds.size.height - bannerSize.height
+        
+            adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
+        }
+    }
 ```
 
 ### 2. 인터페이스 빌더를 통한 생성
