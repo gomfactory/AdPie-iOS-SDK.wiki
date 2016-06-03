@@ -72,7 +72,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ## 광고 이벤트 (옵션)
 * 광고 호출에 대한 콜백을 받을 수 있다.
 * ViewController.swift 에서 APInterstitialDelegate 프로토콜을 선언해야 한다.
-* `setDelegate:` 메소드를 통해 델리게이트를 등록한다.
+* 전면광고 객체에 델리게이트를 등록한다.
 * 델리게이트의 모든 메소드는 optional 로 사용하지 않는다면 할당하지 않아도 된다.
 
 **ViewContorller.swift**
