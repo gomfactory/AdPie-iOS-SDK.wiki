@@ -38,7 +38,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
     import UIKit
     import AdPieSDK
 
-    class ViewController: UIViewController, APAdViewDelegate, APInterstitialDelegate {
+    class ViewController: UIViewController, APInterstitialDelegate {
 
         var interstitial: APInterstitial!
     
