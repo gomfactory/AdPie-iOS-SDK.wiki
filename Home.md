@@ -6,10 +6,10 @@
 
 ## 광고 연동
 
-* [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/2.-%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
-* [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/3.-%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
+* [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
+* [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
 
 ## 공통
 
-* [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/4.-%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C)
-* [디버깅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/5.-%EB%94%94%EB%B2%84%EA%B9%85)
+* [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C)
+* [디버깅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%94%94%EB%B2%84%EA%B9%85)
