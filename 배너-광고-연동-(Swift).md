@@ -103,6 +103,12 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
     import AdPieSDK
 
     class ViewController: UIViewController, APAdViewDelegate {
+        override func viewDidLoad() {
+        
+            ....
+            // 델리게이트 등록
+            adView.delegate = self
+        }
 
         // MARK: - APAdView delegates
     
