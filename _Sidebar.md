@@ -4,7 +4,7 @@
 
 * [프로젝트 설정](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EC%A0%95)
 
-### 광고 연동
+### 광고 연동 (Objective-C)
 
 * [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
 * [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
