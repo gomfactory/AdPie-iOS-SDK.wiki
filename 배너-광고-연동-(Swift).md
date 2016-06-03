@@ -47,6 +47,8 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             let originY = self.view.bounds.size.height - bannerSize.height
         
             adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
+
+            self.view.addSubview(adView)
         }
     }
 ```
