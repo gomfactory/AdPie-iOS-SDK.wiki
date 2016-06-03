@@ -6,8 +6,8 @@
 
 ## 광고 연동
 
-* [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
-* [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
+* [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
+* [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
 
 ## 광고 연동 (Swift)
 
