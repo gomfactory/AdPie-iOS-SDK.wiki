@@ -174,8 +174,15 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 * 형태 : 성별, 위치, 출생일
 ```swift
     {
+        // 성별 (남성 : AP_GENDER_MALE, 여성 : AP_GENDER_FEMALE, 알수없음 : AP_GENDER_UNKNOWN)
+        APTargetingData.sharedInstance().gender = AP_GENDER_FEMALE
+        // 출생일 (YYYYMMDD)
+        APTargetingData.sharedInstance().yearOfBirthday = 19700101
+        // 위치 (위도)
+        APTargetingData.sharedInstance().latitude = self.currentLocation.coordinate.latitude
+        // 위치 (경도)
+        APTargetingData.sharedInstance().longitude = self.currentLocation.coordinate.longitude
     }
-
 ```
 
 ## 샘플 코드
