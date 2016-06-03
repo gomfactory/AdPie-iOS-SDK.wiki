@@ -17,10 +17,8 @@
 
         func application(application: UIApplication, didFinishLaunchingWithOptions 
 launchOptions: [NSObject: AnyObject]?) -> Bool {
-            // 디버깅
-            AdPieSDK.sharedInstance().logging()
             // SDK 초기화
-            AdPieSDK.sharedInstance().initWithMediaId("57342d787174ea39844cac11")
+            AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
         
             return true
         }
