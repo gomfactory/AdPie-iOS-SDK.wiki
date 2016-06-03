@@ -1,28 +1,31 @@
 ## Step 1 : 준비
 * [프로젝트 설정](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EC%A0%95)을 통해 광고 연동을 위한 준비를 한다.
 
+
 ## Step 2 : SDK 초기화
 * 앱 구동시 최초 SDK 를 초기화하여야 광고 요청이 가능하다.
 * [사이트](http://my.adpies.com)에서 발급받은 Media ID를 입력한다.
 
-**AppDelegate.m**
-```objective-c
-    #import "AppDelegate.h"
-    #import <AdPieSDK/AdPieSDK.h>
+**AppDelegate.swift**
+```swift
+    import UIKit
+    import AdPieSDK
 
-    @implementation AppDelegate
+    @UIApplicationMain
+    class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:
-(NSDictionary *)launchOptions {
-        // SDK 초기화
-        [[AdPieSDK sharedInstance] initWithMediaId:@"YOUR_MEDIA_ID_HERE"];
-    
-        return YES;
+        var window: UIWindow?
+
+        func application(application: UIApplication, didFinishLaunchingWithOptions 
+launchOptions: [NSObject: AnyObject]?) -> Bool {
+            // SDK 초기화
+            AdPieSDK.sharedInstance().initWithMediaId("57342d787174ea39844cac11")
+        
+            return true
+        }
+
+        ...
     }
-
-    ...
-
-    @end
 ```
 ## Step 3 : 광고 요청과 표출
 * ViewController에 광고 요청을 위한 객체를 생성한다.
