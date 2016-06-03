@@ -74,8 +74,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
         super.viewDidLoad()
         
         // Slot ID 입력 (Banner)
-        adView.slotId = "57342fdd7174ea39844cac15"
-        adView.delegate = self
+        adView.slotId = "YOUR_SLOT_ID"
         
         // 광고 요청
         adView.load()
