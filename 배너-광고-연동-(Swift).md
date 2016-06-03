@@ -33,7 +33,6 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ### 1. 코드를 통한 생성
 **ViewContorller.swift**
 ```swift
-```swift
     import UIKit
     import AdPieSDK
 
