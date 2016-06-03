@@ -18,6 +18,7 @@
 
         func application(application: UIApplication, didFinishLaunchingWithOptions 
 launchOptions: [NSObject: AnyObject]?) -> Bool {
+
             // SDK 초기화
             AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
         
@@ -72,6 +73,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
         override func viewDidLoad() {
 
             ...
+
             // 델리게이트 등록
             self.interstitial.delegate = self
         }
