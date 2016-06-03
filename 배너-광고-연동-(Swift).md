@@ -48,7 +48,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
         
             self.adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
 
-            self.view.addSubview(adView)
+            self.view.addSubview(self.adView)
         }
     }
 ```
@@ -148,8 +148,8 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
     
         func adViewDidFailToLoadAd(view: APAdView!, withError error: NSError!) {
             // 광고 요청 또는 표출 실패 후 이벤트 발생
-            // error code : [error code]
-            // error message : [error localizedDescription]
+            // error code : error.code
+            // error message : error.localizedDescription
         }
     
         func adViewWillLeaveApplication(view: APAdView!) {
