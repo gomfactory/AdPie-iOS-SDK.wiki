@@ -5,33 +5,36 @@
 * 앱 구동시 최초 SDK 를 초기화하여야 광고 요청이 가능하다.
 * [사이트](http://my.adpies.com)에서 발급받은 Media ID를 입력한다.
 
-**AppDelegate.m**
-```objective-c
-    #import "AppDelegate.h"
-    #import <AdPieSDK/AdPieSDK.h>
+**AppDelegate.swift**
+```swift
+    import UIKit
+    import AdPieSDK
 
-    @implementation AppDelegate
+    @UIApplicationMain
+    class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:
-(NSDictionary *)launchOptions {
-        // SDK 초기화
-        [[AdPieSDK sharedInstance] initWithMediaId:@"YOUR_MEDIA_ID_HERE"];
-    
-        return YES;
+        var window: UIWindow?
+
+        func application(application: UIApplication, didFinishLaunchingWithOptions 
+launchOptions: [NSObject: AnyObject]?) -> Bool {
+            // 디버깅
+            AdPieSDK.sharedInstance().logging()
+            // SDK 초기화
+            AdPieSDK.sharedInstance().initWithMediaId("57342d787174ea39844cac11")
+        
+            return true
+        }
+
+        ...
     }
-
-    ...
-
-    @end
 ```
-
 ## Step 3 : 광고뷰 생성
 * 띠배너 생성시 가로의 크기는 320 이상, 세로의 크기는 50으로 생성한다. (가로는 디바이스 전체 너비를 추천한다.)
 * 띠배너의 경우 320 사이즈의 이미지로 가운데에 채워지고 나머지는 배경색으로 채워진다.
 
 ### 1. 코드를 통한 생성
-**ViewContorller.h**
-```objective-c
+**ViewContorller.swift**
+```swift
     #import <UIKit/UIKit.h>
     #import <AdPieSDK/AdPieSDK.h>
 
@@ -41,40 +44,25 @@
 
     @end
 ```
-**ViewController.m**
-```objective-c
-    - (void)viewDidLoad {
-        ...
-
-        // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
-        CGSize bannerSize = CGSizeMake(self.view.bounds.size.width, 50);
-        self.adView = [[APAdView alloc] init];
-        
-        // 하단에 위치할 경우
-        CGFloat originX = (self.view.bounds.size.width - bannerSize.width) / 2;
-        CGFloat originY = self.view.bounds.size.height - bannerSize.height;
-        
-        adView.frame =
-        CGRectMake(originX, originY, bannerSize.width, bannerSize.height);
-
-        [self.view addSubview:self.adView];
-    }
+**ViewController.swift**
+```swift
+   
 ```
 
 ### 2. 인터페이스 빌더를 통한 생성
 
-1) `<AdPieSDK/AdPieSDK.h>`를 `ViewController.h` 파일에 import 한다.
+1) `AdPieSDK`를 `ViewController.swift` 파일에 import 한다.
 
-**ViewContorller.h**
-```objective-c
-    #import <UIKit/UIKit.h>
-    #import <AdPieSDK/AdPieSDK.h>
+**ViewContorller.swift**
+```swift
+    import UIKit
+    import AdPieSDK
 
-    @interface ViewController : UIViewController <APAdViewDelegate>
+    class ViewController: UIViewController, APAdViewDelegate, APInterstitialDelegate {
 
-    @property (weak, nonatomic) IBOutlet APAdView *adView;
+        @IBOutlet weak var adView: APAdView!
 
-    @end
+    }
 ```
 2) storyboard 파일에서 UIView를 생성하고, Custom Class을 `APAdView`로 변경한다.
 ![Storyboard 1](https://camo.githubusercontent.com/113ccc2af20fa5c1f6ce894c27162714b6af0a24/687474703a2f2f7973756e6e792e697074696d652e6f72672f61647069652f73637265656e73686f74382e706e67)
@@ -90,21 +78,20 @@
 ![Stroyboard 4](https://camo.githubusercontent.com/8c588ca4313660eb9d1c7a18f1d045404ecf7236/687474703a2f2f7973756e6e792e697074696d652e6f72672f61647069652f73637265656e73686f7431312e706e67)
 
 
-
 ## Step 4 : 광고 요청과 표출
 * [사이트](http://my.adpies.com)에서 발급받은 Slot ID를 입력한다.
 
-**ViewContorller.m**
-```objective-c
-    - (void)viewDidLoad {
-        ...
-
-         // Slot ID 입력
-        [self.adView setSlotId:@"YOUR_SLOT_ID_HERE"];
-        [self.adView setDelegate:self];
-    
-        // 광고요청
-        [self.adView load];
+**ViewContorller.swift**
+```swift
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        // Slot ID 입력 (Banner)
+        adView.slotId = "57342fdd7174ea39844cac15"
+        adView.delegate = self
+        
+        // 광고 요청
+        adView.load()
     }
 ```
 
@@ -112,59 +99,40 @@
 * 회전을 지원하면서 광고 뷰를 코드로 생성하는 경우 회전시 별도로 처리를 해주어야 한다. (Step 3_1)
 * 인터페이스 빌더를 통해 AutoLayout이 적용된 경우에는 넘어간다. 
 
-**ViewController.m**
-```objective-c
-    - (void)viewDidLayoutSubviews {
-        [super viewDidLayoutSubviews];
-
-        // 회전을 지원하는 경우 광고 뷰의 회전 처리를 위해 필수적으로 구현을 해주어야 한다.
-
-        // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
-        CGSize bannerSize = CGSizeMake(self.view.bounds.size.width, 50);
-        
-        // 하단에 위치할 경우
-        CGFloat originX = (self.view.bounds.size.width - bannerSize.width) / 2;
-        CGFloat originY = self.view.bounds.size.height - bannerSize.height;
-        
-        // 광고뷰 위치 및 크기 재설정
-        self.adView.frame =
-        CGRectMake(originX, originY, bannerSize.width, bannerSize.height);
-    }
+**ViewController.swift**
+```swift
+   
 ```
 
 ## 광고 이벤트 (옵션)
 * 광고 호출에 대한 콜백을 받을 수 있다.
-* ViewController.h 에서 APAdViewDelegate 프로토콜을 선언해야 한다.
+* ViewController.swift 에서 APAdViewDelegate 프로토콜을 선언해야 한다.
 * `setDelegate:` 메소드를 통해 델리게이트를 등록한다.
 * 델리게이트의 모든 메소드는 optional 로 사용하지 않는다면 할당하지 않아도 된다.
 
-**ViewContorller.h**
-```objective-c
-    #import <UIKit/UIKit.h>
-    #import <AdPieSDK/AdPieSDK.h>
+**ViewContorller.swift**
+```swift
+    import UIKit
+    import AdPieSDK
 
-    @interface ViewController : UIViewController <APAdViewDelegate>
+    class ViewController: UIViewController, APAdViewDelegate {
 
-    @end
-```
-
-**ViewController.m**
-````objective-c
-#pragma mark APAdView delegates
-
-- (void)adViewDidLoadAd:(APAdView *)view {
-    // 광고 표출 성공 후 이벤트 발생
-}
-
-- (void)adViewDidFailToLoadAd:(APAdView *)view withError:(NSError *)error {
-    // 광고 요청 또는 표출 실패 후 이벤트 발생
-    // error code : [error code]
-    // error message : [error localizedDescription]
-}
-
-- (void)adViewWillLeaveApplication:(APAdView *)view {
-    // 광고 클릭 후 이벤트 발생
-}
+        // MARK: - APAdView delegates
+    
+        func adViewDidLoadAd(view: APAdView!) {
+            // 광고 표출 성공 후 이벤트 발생
+        }
+    
+        func adViewDidFailToLoadAd(view: APAdView!, withError error: NSError!) {
+            // 광고 요청 또는 표출 실패 후 이벤트 발생
+            // error code : [error code]
+            // error message : [error localizedDescription]
+        }
+    
+        func adViewWillLeaveApplication(view: APAdView!) {
+            // 광고 클릭 후 이벤트 발생
+        }
+    }
 ````
 
 ## 에러코드
@@ -173,16 +141,8 @@
 ## 타겟팅 적용 (옵션)
 * 타겟팅 적용으로 보다 높은 수익을 얻을 수 있다.
 * 형태 : 성별, 위치, 출생일
-```objective-c
+```swift
     {
-        // 성별 (남성 : AP_GENDER_MALE, 여성 : AP_GENDER_FEMALE, 알수없음 : AP_GENDER_UNKNOWN)
-        [APTargetingData sharedInstance].gender = AP_GENDER_FEMALE;
-        // 출생일 (YYYYMMDD)
-        [APTargetingData sharedInstance].yearOfBirthday = 19700101;
-        // 위치 (위도)
-        [APTargetingData sharedInstance].latitude = self.currentLocation.coordinate.latitude;
-        // 위치 (경도)
-        [APTargetingData sharedInstance].longitude = self.currentLocation.coordinate.longitude;
     }
 
 ```
