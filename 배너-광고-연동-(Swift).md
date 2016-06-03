@@ -37,10 +37,6 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 ```swift
    
 ```
-**ViewController.swift**
-```swift
-   
-```
 
 ### 2. 인터페이스 빌더를 통한 생성
 
