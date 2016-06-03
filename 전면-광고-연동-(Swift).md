@@ -47,9 +47,9 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             ...
         
             // Slot ID 입력 (Interstitial)
-            interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
+            self.interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
             // 광고 요청
-            interstitial.load()
+            self.interstitial.load()
        }
     }
 ```
@@ -73,7 +73,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 
             ...
             // 델리게이트 등록
-            interstitial.delegate = self
+            self.interstitial.delegate = self
         }
 
         // MARK: - APInterstitial delegates
@@ -82,9 +82,9 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             // 광고 로딩 완료 후 이벤트 발생
         
             // 광고 요청 후 즉시 노출하고자 할 경우 아래의 코드를 추가한다.
-            if (interstitial.isReady()) {
+            if (self.interstitial.isReady()) {
                 // 광고 표출
-                interstitial.presentFromRootViewController(self)
+                self.interstitial.presentFromRootViewController(self)
             }
         }
     
