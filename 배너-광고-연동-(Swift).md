@@ -46,7 +46,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             let originX = (self.view.bounds.size.width - bannerSize.width) / 2
             let originY = self.view.bounds.size.height - bannerSize.height
         
-            adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
+            self.adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
 
             self.view.addSubview(adView)
         }
@@ -88,13 +88,13 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 **ViewContorller.swift**
 ```swift
     override func viewDidLoad() {
-        super.viewDidLoad()
+        ...
         
         // Slot ID 입력 (Banner)
-        adView.slotId = "YOUR_SLOT_ID"
+        self.adView.slotId = "YOUR_SLOT_ID"
         
         // 광고 요청
-        adView.load()
+        self.adView.load()
     }
 ```
 
@@ -104,7 +104,21 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 
 **ViewController.swift**
 ```swift
-   
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        // 회전을 지원하는 경우 광고 뷰의 회전 처리를 위해 필수적으로 구현을 해주어야 한다.
+        
+        // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
+        let bannerSize = CGSizeMake(self.view.bounds.width, 50)
+        
+        // 하단에 위치할 경우
+        let originX = (self.view.bounds.size.width - bannerSize.width) / 2
+        let originY = self.view.bounds.size.height - bannerSize.height
+
+        // 광고뷰 위치 및 크기 재설정
+        self.adView.frame = CGRectMake(originX, originY, bannerSize.width, bannerSize.height)
+    }
 ```
 
 ## 광고 이벤트 (옵션)
@@ -123,7 +137,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
         
             ....
             // 델리게이트 등록
-            adView.delegate = self
+            self.adView.delegate = self
         }
 
         // MARK: - APAdView delegates
