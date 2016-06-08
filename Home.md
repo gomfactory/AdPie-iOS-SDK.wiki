@@ -1,20 +1,20 @@
-## AdPie iOS SDK 연동 가이드
+# AdPie iOS SDK 연동 가이드
 
-### SDK 연동 준비 (Getting Started)
+## SDK 연동 준비 (Getting Started)
 
 * [프로젝트 설정](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EC%A0%95)
 
-### 광고 연동 (Objective-C Integration)
+## 광고 연동 (Objective-C Integration)
 
 * [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
 * [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99)
 
-### 광고 연동 (Swift Integration)
+## 광고 연동 (Swift Integration)
 
 * [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
 * [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
 
-### 공통
+## 공통
 
 * [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C)
 * [디버깅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%94%94%EB%B2%84%EA%B9%85)
