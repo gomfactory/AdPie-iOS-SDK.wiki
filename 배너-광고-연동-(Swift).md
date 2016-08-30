@@ -75,17 +75,17 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
     }
 ```
 2) storyboard 파일에서 UIView를 생성하고, Custom Class을 `APAdView`로 변경한다.
-![Storyboard 1](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_adview_sb1.png)
+![Storyboard 1](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_swift_adview_sb1.png)
 3) 광고 뷰의 사이즈 및 정렬을 지정한다. (Constraints 설정)
 * Ad View Width = Superview.Width
 * Ad View Height = 50,
 * Ad View Center X = Superview.Center X
 * Ad View Bottom = Bottom Layout Top
-![Stroyboard 2](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_adview_sb2.png)
+![Stroyboard 2](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_swift_adview_sb2.png)
 4) 광고 뷰를 코드에 참조한다.
-![Stroyboard 3](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_adview_sb3.png)
+![Stroyboard 3](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_swift_adview_sb3.png)
 5) 아래의 이미지는 광고 뷰의 생성이 화면을 나타낸다.
-![Stroyboard 4](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_adview_sb4.png)
+![Stroyboard 4](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_swift_adview_sb4.png)
 
 
 ## Step 4 : 광고 요청과 표출
