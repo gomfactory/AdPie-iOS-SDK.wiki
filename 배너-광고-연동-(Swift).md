@@ -15,8 +15,7 @@
 
         var window: UIWindow?
 
-        func application(application: UIApplication, didFinishLaunchingWithOptions 
-launchOptions: [NSObject: AnyObject]?) -> Bool {
+        func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
             // SDK 초기화
             AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
@@ -32,12 +31,14 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 * 띠배너의 경우 320 사이즈의 이미지로 가운데에 채워지고 나머지는 배경색으로 채워진다.
 
 ### 1. 코드를 통한 생성
-**ViewContorller.swift**
+* UIViewController 서브클래스인 ViewController를 신규 생성한다. (e.g. 'BannerAdViewContorller.swift')
+
+**BannerAdViewContorller.swift**
 ```swift
     import UIKit
     import AdPieSDK
 
-    class ViewController: UIViewController, APAdViewDelegate {
+    class BannerAdViewContoller: UIViewController, APAdViewDelegate {
 
         var adView: APAdView!
     
@@ -46,29 +47,29 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             ...
 
             // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
-            let bannerSize = CGSizeMake(self.view.bounds.width, 50)
+            let bannerSize = CGSizeMake(view.bounds.width, 50)
         
             // 하단에 위치할 경우
-            let originX = (self.view.bounds.size.width - bannerSize.width) / 2
-            let originY = self.view.bounds.size.height - bannerSize.height
+            let originX = (view.bounds.size.width - bannerSize.width) / 2
+            let originY = view.bounds.size.height - bannerSize.height
         
-            self.adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
+            adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
 
-            self.view.addSubview(self.adView)
+            view.addSubview(adView)
         }
     }
 ```
 
 ### 2. 인터페이스 빌더를 통한 생성
 
-1) `AdPieSDK`를 `ViewController.swift` 파일에 import 한다.
+1) `AdPieSDK`를 `BannerAdViewController.swift` 파일에 import 한다.
 
-**ViewContorller.swift**
+**BannerAdViewContorller.swift**
 ```swift
     import UIKit
     import AdPieSDK
 
-    class ViewController: UIViewController, APAdViewDelegate {
+    class BannerAdViewController: UIViewController, APAdViewDelegate {
 
         @IBOutlet weak var adView: APAdView!
 
@@ -93,18 +94,22 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 * 광고뷰의 RootViewController 를 등록해야 주기별로 광고 재요청을 한다.(Refresh)
 * 광고 호출에 대한 콜백이 필요한 경우 델리게이트를 등록하며, 자세한 사항은 하단을 참고한다.
 
-**ViewContorller.swift**
+**BannerAdViewContorller.swift**
 ```swift
     override func viewDidLoad() {
+        super.viewDidLoad()
 
         ...
         
-        // Slot ID 입력 (Banner)
-        self.adView.slotId = "YOUR_SLOT_ID"
+        // Slot ID 입력
+        adView.slotId = "YOUR_SLOT_ID"
         // 광고뷰의 RootViewController 등록 (Refresh를 위해 필요)
-        self.adView.rootViewController = self
+        adView.rootViewController = self
+        // 델리게이트 등록
+        adView.delegate = self
+        
         // 광고 요청
-        self.adView.load()
+        adView.load()
     }
 ```
 
@@ -112,7 +117,7 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 * 회전을 지원하면서 광고 뷰를 코드로 생성하는 경우 회전시 별도로 처리를 해주어야 한다. 
 * 광고뷰 위치를 재설정하는 부분으로 인터페이스 빌더를 통해 AutoLayout이 적용된 경우에는 넘어간다.
 
-**ViewController.swift**
+**BannerAdViewContorller.swift**
 ```swift
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
@@ -133,37 +138,38 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 
 ## 광고 이벤트 (옵션)
 * 광고 호출에 대한 콜백을 받을 수 있다.
-* ViewController.swift 에서 APAdViewDelegate 프로토콜을 선언해야 한다.
+* BannerAdViewContorller.swift 에서 APAdViewDelegate 프로토콜을 선언해야 한다.
 * 광고뷰에 델리게이트를 등록한다.
 * 델리게이트의 모든 메소드는 optional 로 사용하지 않는다면 할당하지 않아도 된다.
 
-**ViewContorller.swift**
+**BannerAdViewContorller.swift**
 ```swift
     import UIKit
     import AdPieSDK
 
-    class ViewController: UIViewController, APAdViewDelegate {
+    class BannerAdViewContorller: UIViewController, APAdViewDelegate {
+
         override func viewDidLoad() {
         
             ....
 
             // 델리게이트 등록
-            self.adView.delegate = self
+            adView.delegate = self
         }
 
         // MARK: - APAdView delegates
     
-        func adViewDidLoadAd(view: APAdView!) {
+        func adViewDidLoadAd(_ view: APAdView!) {
             // 광고 표출 성공 후 이벤트 발생
         }
     
-        func adViewDidFailToLoadAd(view: APAdView!, withError error: NSError!) {
+        func adViewDidFail(toLoadAd view: APAdView!, withError error: Error!) {
             // 광고 요청 또는 표출 실패 후 이벤트 발생
-            // error code : error.code
+            // error code : error._code
             // error message : error.localizedDescription
         }
     
-        func adViewWillLeaveApplication(view: APAdView!) {
+        func adViewWillLeaveApplication(_ view: APAdView!) {
             // 광고 클릭 후 이벤트 발생
         }
     }
