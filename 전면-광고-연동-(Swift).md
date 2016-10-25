@@ -16,8 +16,7 @@
 
         var window: UIWindow?
 
-        func application(application: UIApplication, didFinishLaunchingWithOptions 
-launchOptions: [NSObject: AnyObject]?) -> Bool {
+        func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
             // SDK 초기화
             AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
@@ -48,22 +47,22 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
             ...
         
             // Slot ID 입력
-            self.interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
+            interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
             // 델리게이트 등록
-            self.interstitial.delegate = self
+            interstitial.delegate = self
             // 광고 요청
-            self.interstitial.load()
+            interstitial.load()
         }
 
         // MARK: - APInterstitial delegates
     
-        func interstitialDidLoadAd(interstitial: APInterstitial!) {
+        func interstitialDidLoadAd(_ interstitial: APInterstitial!) {
             // 광고 로딩 완료 후 이벤트 발생
         
             // 광고 요청 후 즉시 노출하고자 할 경우 아래의 코드를 추가한다.
-            if (self.interstitial.isReady()) {
+            if interstitial.isReady() {
                 // 광고 표출
-                self.interstitial.presentFromRootViewController(self)
+                interstitial.present(fromRootViewController: self)
             }
         }
     }
@@ -94,36 +93,35 @@ launchOptions: [NSObject: AnyObject]?) -> Bool {
 
         // MARK: - APInterstitial delegates
     
-        func interstitialDidLoadAd(interstitial: APInterstitial!) {
+        func interstitialDidLoadAd(_ interstitial: APInterstitial!) {
             // 광고 로딩 완료 후 이벤트 발생
         
             // 광고 요청 후 즉시 노출하고자 할 경우 아래의 코드를 추가한다.
-            if (self.interstitial.isReady()) {
+            if interstitial.isReady() {
                 // 광고 표출
-                self.interstitial.presentFromRootViewController(self)
+                interstitial.present(fromRootViewController: self)
             }
         }
     
-        func interstitialDidFailToLoadAd(interstitial: APInterstitial!, withError error: NSError!) {
+        func interstitialDidFail(toLoadAd interstitial: APInterstitial!, withError error: Error!) {
             // 광고 요청 또는 표출 실패 후 이벤트 발생
-            // error code : error.code
+            // error code : error._code
             // error message : error.localizedDescription
         }
     
-        func interstitialWillPresentScreen(interstitial: APInterstitial!) {
+        func interstitialWillPresentScreen(_ interstitial: APInterstitial!) {
             // 광고 표출 후 이벤트 발생
         }
     
-    
-        func interstitialWillDismissScreen(interstitial: APInterstitial!) {
+        func interstitialWillDismissScreen(_ interstitial: APInterstitial!) {
             // 광고가 표출한 뒤 종료하기 전에 이벤트 발생
         }
     
-        func interstitialDidDismissScreen(interstitial: APInterstitial!) {
+        func interstitialDidDismissScreen(_ interstitial: APInterstitial!) {
             // 광고가 표출한 뒤 종료한 후 이벤트 발생
         }
     
-        func interstitialWillLeaveApplication(interstitial: APInterstitial!) {
+        func interstitialWillLeaveApplication(_ interstitial: APInterstitial!) {
             // 광고 클릭 후 이벤트 발생
         }
 
