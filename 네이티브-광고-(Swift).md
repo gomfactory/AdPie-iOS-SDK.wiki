@@ -61,6 +61,32 @@
         // 광고 요청
         nativeAd.load()
     }
+
+    // MARK: - APNative delegates
+
+    func nativeDidLoad(_ nativeAd: APNativeAd!) {
+        // 광고 수신 성공
+        
+        // 네이티브 광고뷰 생성 및 추가
+        let nativeAdView = Bundle.main.loadNibNamed("AdPieNativeAdView", owner: nil, options: nil)?[0] as! APNativeAdView
+        view.addSubview(nativeAdView)
+        
+        // 제약 생성 및 적용
+        var viewDictionary = [String: AnyObject]()
+        viewDictionary["nativeAdView"] = nativeAdView
+            
+        view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "H:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
+        
+        view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
+        
+        // 광고뷰에 데이터 표출
+        if nativeAdView.fillAd(nativeAd.getData()) {
+            // 광고 클릭 이벤트 수신을 위해 등록
+            nativeAd.registerView(forInteraction: nativeAdView)
+        } else {
+            nativeAdView.removeFromSuperview()
+        }
+    }
 ```
 
 ## 광고 이벤트
@@ -83,9 +109,11 @@
         func nativeDidLoad(_ nativeAd: APNativeAd!) {
             // 광고 요청 완료 후 이벤트 발생
         
+            // 네이티브 광고뷰 생성 및 추가
             let nativeAdView = Bundle.main.loadNibNamed("AdPieNativeAdView", owner: nil, options: nil)?[0] as! APNativeAdView
             view.addSubview(nativeAdView)
-        
+       
+            // 제약 생성 및 적용 
             var viewDictionary = [String: AnyObject]()
             viewDictionary["nativeAdView"] = nativeAdView
             
@@ -132,6 +160,8 @@
         APTargetingData.sharedInstance().longitude = self.currentLocation.coordinate.longitude
     }
 ```
+## 결과 (샘플)
+![네이티브 샘플](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_native_sample2.png)
 
 ## 샘플 코드
 * [샘플 프로젝트](https://github.com/gomfactory/AdPie-iOS-SDK/tree/master/AdPieSwiftSample) 를 통해 샘플 코드를 확인할 수 있다.
