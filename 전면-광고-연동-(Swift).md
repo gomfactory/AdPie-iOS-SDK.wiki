@@ -8,24 +8,24 @@
 
 **AppDelegate.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    @UIApplicationMain
-    class AppDelegate: UIResponder, UIApplicationDelegate {
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
 
-        var window: UIWindow?
+    var window: UIWindow?
 
-        func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
-            // SDK 초기화
-            AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
+        // SDK 초기화
+        AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
         
-            return true
-        }
-
-        ...
+        return true
     }
+
+    ...
+}
 ```
 ## Step 3 : 광고 요청과 표출
 * ViewController에 광고 요청을 위한 객체를 생성한다.
@@ -35,37 +35,37 @@
 
 **ViewController.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    class ViewController: UIViewController, APInterstitialDelegate {
+class ViewController: UIViewController, APInterstitialDelegate {
 
-        var interstitial: APInterstitial!
+    var interstitial: APInterstitial!
     
-        override func viewDidLoad() {
+    override func viewDidLoad() {
             
-            ...
+        ...
         
-            // Slot ID 입력
-            interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
-            // 델리게이트 등록
-            interstitial.delegate = self
-            // 광고 요청
-            interstitial.load()
-        }
+        // 광고 객체 생성 (Slot ID 입력)
+        interstitial = APInterstitial(slotId: "YOUR_SLOT_ID")
+        // 델리게이트 등록
+        interstitial.delegate = self
+        // 광고 요청
+        interstitial.load()
+    }
 
-        // MARK: - APInterstitial delegates
+    // MARK: - APInterstitial delegates
     
-        func interstitialDidLoadAd(_ interstitial: APInterstitial!) {
-            // 광고 로딩 완료 후 이벤트 발생
+    func interstitialDidLoadAd(_ interstitial: APInterstitial!) {
+        // 광고 로딩 완료 후 이벤트 발생
         
-            // 광고 요청 후 즉시 노출하고자 할 경우 아래의 코드를 추가한다.
-            if interstitial.isReady() {
-                // 광고 표출
-                interstitial.present(fromRootViewController: self)
-            }
+        // 광고 요청 후 즉시 노출하고자 할 경우 아래의 코드를 추가한다.
+        if interstitial.isReady() {
+            // 광고 표출
+            interstitial.present(fromRootViewController: self)
         }
     }
+}
 ```
 
 ## 광고 이벤트 (옵션)
@@ -76,76 +76,63 @@
 
 **ViewContorller.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    class ViewController: UIViewController, APInterstitialDelegate {
+class ViewController: UIViewController, APInterstitialDelegate {
 
-        var interstitial: APInterstitial!
+    var interstitial: APInterstitial!
     
-        override func viewDidLoad() {
+    override func viewDidLoad() {
 
-            ...
+        ...
 
-            // 델리게이트 등록
-            self.interstitial.delegate = self
-        }
-
-        // MARK: - APInterstitial delegates
-    
-        func interstitialDidLoadAd(_ interstitial: APInterstitial!) {
-            // 광고 로딩 완료 후 이벤트 발생
-        
-            // 광고 요청 후 즉시 노출하고자 할 경우 아래의 코드를 추가한다.
-            if interstitial.isReady() {
-                // 광고 표출
-                interstitial.present(fromRootViewController: self)
-            }
-        }
-    
-        func interstitialDidFail(toLoadAd interstitial: APInterstitial!, withError error: Error!) {
-            // 광고 요청 또는 표출 실패 후 이벤트 발생
-            // error code : error._code
-            // error message : error.localizedDescription
-        }
-    
-        func interstitialWillPresentScreen(_ interstitial: APInterstitial!) {
-            // 광고 표출 후 이벤트 발생
-        }
-    
-        func interstitialWillDismissScreen(_ interstitial: APInterstitial!) {
-            // 광고가 표출한 뒤 종료하기 전에 이벤트 발생
-        }
-    
-        func interstitialDidDismissScreen(_ interstitial: APInterstitial!) {
-            // 광고가 표출한 뒤 종료한 후 이벤트 발생
-        }
-    
-        func interstitialWillLeaveApplication(_ interstitial: APInterstitial!) {
-            // 광고 클릭 후 이벤트 발생
-        }
-
+        // 델리게이트 등록
+        self.interstitial.delegate = self
     }
+
+    // MARK: - APInterstitial delegates
+    
+    func interstitialDidLoadAd(_ interstitial: APInterstitial!) {
+        // 광고 로딩 완료 후 이벤트 발생
+        
+        // 광고 요청 후 즉시 노출하고자 할 경우 아래의 코드를 추가한다.
+        if interstitial.isReady() {
+            // 광고 표출
+            interstitial.present(fromRootViewController: self)
+        }
+    }
+    
+    func interstitialDidFail(toLoadAd interstitial: APInterstitial!, withError error: Error!) {
+    // 광고 요청 또는 표출 실패 후 이벤트 발생
+        // error code : error._code
+        // error message : error.localizedDescription
+    }
+    
+    func interstitialWillPresentScreen(_ interstitial: APInterstitial!) {
+        // 광고 표출 후 이벤트 발생
+    }
+    
+    func interstitialWillDismissScreen(_ interstitial: APInterstitial!) {
+        // 광고가 표출한 뒤 종료하기 전에 이벤트 발생
+    }
+    
+    func interstitialDidDismissScreen(_ interstitial: APInterstitial!) {
+        // 광고가 표출한 뒤 종료한 후 이벤트 발생
+    }
+    
+    func interstitialWillLeaveApplication(_ interstitial: APInterstitial!) {
+        // 광고 클릭 후 이벤트 발생
+    }
+
+}
 ```
 
 ## 에러코드
 * [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C) 를 통해 광고 실패에 대한 이유를 알 수 있다.
 
 ## 타겟팅 적용 (옵션)
-* 타겟팅 적용으로 보다 높은 수익을 얻을 수 있다.
-* 형태 : 성별, 위치, 출생일
-```swift
-    {
-        // 성별 (남성 : AP_GENDER_MALE, 여성 : AP_GENDER_FEMALE, 알수없음 : AP_GENDER_UNKNOWN)
-        APTargetingData.sharedInstance().gender = AP_GENDER_FEMALE
-        // 출생일 (YYYYMMDD)
-        APTargetingData.sharedInstance().yearOfBirthday = 19700101
-        // 위치 (위도)
-        APTargetingData.sharedInstance().latitude = self.currentLocation.coordinate.latitude
-        // 위치 (경도)
-        APTargetingData.sharedInstance().longitude = self.currentLocation.coordinate.longitude
-    }
-```
+* [타겟팅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%83%80%EA%B2%9F%ED%8C%85) 적용으로 보다 높은 수익을 얻을 수 있다.
 
 ## 샘플 코드
 * [샘플 프로젝트](https://github.com/gomfactory/AdPie-iOS-SDK/tree/master/AdPieSwiftSample) 를 통해 샘플 코드를 확인할 수 있다.
