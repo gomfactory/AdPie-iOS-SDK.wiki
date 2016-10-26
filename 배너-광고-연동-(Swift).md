@@ -7,24 +7,24 @@
 
 **AppDelegate.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    @UIApplicationMain
-    class AppDelegate: UIResponder, UIApplicationDelegate {
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
 
-        var window: UIWindow?
+    var window: UIWindow?
 
-        func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
-            // SDK 초기화
-            AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
+        // SDK 초기화
+        AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
         
-            return true
-        }
-
-        ...
+        return true
     }
+
+    ...
+}
 ```
 ## Step 3 : 광고뷰 생성
 * 띠배너 생성시 가로의 크기는 320 이상, 세로의 크기는 50으로 생성한다. (가로는 디바이스 전체 너비를 추천한다.)
@@ -35,29 +35,29 @@
 
 **ViewContorller.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    class BannerAdViewContoller: UIViewController, APAdViewDelegate {
+class BannerAdViewContoller: UIViewController, APAdViewDelegate {
 
-        var adView: APAdView!
+    var adView: APAdView!
     
-        override func viewDidLoad() {
+    override func viewDidLoad() {
 
-            ...
+        ...
 
-            // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
-            let bannerSize = CGSizeMake(view.bounds.width, 50)
+        // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
+        let bannerSize = CGSizeMake(view.bounds.width, 50)
         
-            // 하단에 위치할 경우
-            let originX = (view.bounds.size.width - bannerSize.width) / 2
-            let originY = view.bounds.size.height - bannerSize.height
+        // 하단에 위치할 경우
+        let originX = (view.bounds.size.width - bannerSize.width) / 2
+        let originY = view.bounds.size.height - bannerSize.height
         
-            adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
+        adView = APAdView(frame: CGRect(x: originX, y: originY, width: bannerSize.width, height: bannerSize.height))
 
-            view.addSubview(adView)
-        }
+        view.addSubview(adView)
     }
+}
 ```
 
 ### 2. 인터페이스 빌더를 통한 생성
@@ -66,14 +66,14 @@
 
 **ViewContorller.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    class ViewController: UIViewController, APAdViewDelegate {
+class ViewController: UIViewController, APAdViewDelegate {
 
-        @IBOutlet weak var adView: APAdView!
+    @IBOutlet weak var adView: APAdView!
 
-    }
+}
 ```
 2) storyboard 파일에서 UIView를 생성하고, Custom Class을 `APAdView`로 변경한다.
 ![Storyboard 1](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_swift_adview_sb1.png)
@@ -96,21 +96,21 @@
 
 **ViewContorller.swift**
 ```swift
-    override func viewDidLoad() {
-        super.viewDidLoad()
+override func viewDidLoad() {
+    super.viewDidLoad()
 
-        ...
+    ...
         
-        // Slot ID 입력
-        adView.slotId = "YOUR_SLOT_ID"
-        // 광고뷰의 RootViewController 등록 (Refresh를 위해 필요)
-        adView.rootViewController = self
-        // 델리게이트 등록
-        adView.delegate = self
+    // 광고뷰에 Slot ID 입력
+    adView.slotId = "YOUR_SLOT_ID"
+    // 광고뷰의 RootViewController 등록 (Refresh를 위해 필요)
+    adView.rootViewController = self
+    // 델리게이트 등록
+    adView.delegate = self
         
-        // 광고 요청
-        adView.load()
-    }
+    // 광고 요청
+    adView.load()
+}
 ```
 
 ## Step 5 : 회전 관련 적용
@@ -119,21 +119,21 @@
 
 **ViewContorller.swift**
 ```swift
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
+override func viewDidLayoutSubviews() {
+    super.viewDidLayoutSubviews()
 
-        // 회전을 지원하는 경우 광고 뷰의 회전 처리를 위해 필수적으로 구현을 해주어야 한다.
+    // 회전을 지원하는 경우 광고 뷰의 회전 처리를 위해 필수적으로 구현을 해주어야 한다.
         
-        // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
-        let bannerSize = CGSizeMake(self.view.bounds.width, 50)
+    // 가로 길이를 디바이스 전체 영역, 세로는 50으로 고정
+    let bannerSize = CGSizeMake(self.view.bounds.width, 50)
         
-        // 하단에 위치할 경우
-        let originX = (self.view.bounds.size.width - bannerSize.width) / 2
-        let originY = self.view.bounds.size.height - bannerSize.height
+    // 하단에 위치할 경우
+    let originX = (self.view.bounds.size.width - bannerSize.width) / 2
+    let originY = self.view.bounds.size.height - bannerSize.height
 
-        // 광고뷰 위치 및 크기 재설정
-        self.adView.frame = CGRectMake(originX, originY, bannerSize.width, bannerSize.height)
-    }
+    // 광고뷰 위치 및 크기 재설정
+    self.adView.frame = CGRectMake(originX, originY, bannerSize.width, bannerSize.height)
+}
 ```
 
 ## 광고 이벤트 (옵션)
@@ -144,55 +144,42 @@
 
 **ViewContorller.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    class ViewContorller: UIViewController, APAdViewDelegate {
+class ViewContorller: UIViewController, APAdViewDelegate {
 
-        override func viewDidLoad() {
+    override func viewDidLoad() {
         
-            ....
+        ....
 
-            // 델리게이트 등록
-            adView.delegate = self
-        }
-
-        // MARK: - APAdView delegates
-    
-        func adViewDidLoadAd(_ view: APAdView!) {
-            // 광고 표출 성공 후 이벤트 발생
-        }
-    
-        func adViewDidFail(toLoadAd view: APAdView!, withError error: Error!) {
-            // 광고 요청 또는 표출 실패 후 이벤트 발생
-            // error code : error._code
-            // error message : error.localizedDescription
-        }
-    
-        func adViewWillLeaveApplication(_ view: APAdView!) {
-            // 광고 클릭 후 이벤트 발생
-        }
+        // 델리게이트 등록
+        adView.delegate = self
     }
+
+    // MARK: - APAdView delegates
+    
+    func adViewDidLoadAd(_ view: APAdView!) {
+        // 광고 표출 성공 후 이벤트 발생
+    }
+    
+    func adViewDidFail(toLoadAd view: APAdView!, withError error: Error!) {
+        // 광고 요청 또는 표출 실패 후 이벤트 발생
+        // error code : error._code
+        // error message : error.localizedDescription
+    }
+    
+    func adViewWillLeaveApplication(_ view: APAdView!) {
+        // 광고 클릭 후 이벤트 발생
+    }
+}
 ````
 
 ## 에러코드
 * [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C) 를 통해 광고 실패에 대한 이유를 알 수 있다.
 
 ## 타겟팅 적용 (옵션)
-* 타겟팅 적용으로 보다 높은 수익을 얻을 수 있다.
-* 형태 : 성별, 위치, 출생일
-```swift
-    {
-        // 성별 (남성 : AP_GENDER_MALE, 여성 : AP_GENDER_FEMALE, 알수없음 : AP_GENDER_UNKNOWN)
-        APTargetingData.sharedInstance().gender = AP_GENDER_FEMALE
-        // 출생일 (YYYYMMDD)
-        APTargetingData.sharedInstance().yearOfBirthday = 19700101
-        // 위치 (위도)
-        APTargetingData.sharedInstance().latitude = self.currentLocation.coordinate.latitude
-        // 위치 (경도)
-        APTargetingData.sharedInstance().longitude = self.currentLocation.coordinate.longitude
-    }
-```
+* [타겟팅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%83%80%EA%B2%9F%ED%8C%85) 적용으로 보다 높은 수익을 얻을 수 있다.
 
 ## 샘플 코드
 * [샘플 프로젝트](https://github.com/gomfactory/AdPie-iOS-SDK/tree/master/AdPieSwiftSample) 를 통해 샘플 코드를 확인할 수 있다.
