@@ -78,40 +78,40 @@
 
     class ViewController: UIViewController, APNativeDelegate {
 
-    // MARK: - APNative delegates
+        // MARK: - APNative delegates
 
-    func nativeDidLoad(_ nativeAd: APNativeAd!) {
-        // 광고 요청 완료 후 이벤트 발생
+        func nativeDidLoad(_ nativeAd: APNativeAd!) {
+            // 광고 요청 완료 후 이벤트 발생
         
-        let nativeAdView = Bundle.main.loadNibNamed("AdPieNativeAdView", owner: nil, options: nil)?[0] as! APNativeAdView
-        view.addSubview(nativeAdView)
+            let nativeAdView = Bundle.main.loadNibNamed("AdPieNativeAdView", owner: nil, options: nil)?[0] as! APNativeAdView
+            view.addSubview(nativeAdView)
         
-        var viewDictionary = [String: AnyObject]()
-        viewDictionary["nativeAdView"] = nativeAdView
+            var viewDictionary = [String: AnyObject]()
+            viewDictionary["nativeAdView"] = nativeAdView
+            
+            view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "H:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
         
-        view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "H:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
+            view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
         
-        view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
-        
-        // 광고뷰에 데이터 표출
-        if nativeAdView.fillAd(nativeAd.getData()) {
-            // 광고 클릭 이벤트 수신을 위해 등록
-            nativeAd.registerView(forInteraction: nativeAdView)
-        } else {
-            nativeAdView.removeFromSuperview()
+            // 광고뷰에 데이터 표출
+            if nativeAdView.fillAd(nativeAd.getData()) {
+                // 광고 클릭 이벤트 수신을 위해 등록
+                nativeAd.registerView(forInteraction: nativeAdView)
+            } else {
+                nativeAdView.removeFromSuperview()
+            }
+        }
+    
+        func nativeDidFail(toLoad nativeAd: APNativeAd!, withError error: Error!) {
+            // 광고 요청 실패 후 이벤트 발생
+            // error code : error._code
+            // error message : error.localizedDescription
+        }
+    
+        func nativeWillLeaveApplication(_ nativeAd: APNativeAd!) {
+            // 광고 클릭 후 이벤트 발생
         }
     }
-    
-    func nativeDidFail(toLoad nativeAd: APNativeAd!, withError error: Error!) {
-        // 광고 요청 실패 후 이벤트 발생
-        // error code : error._code
-        // error message : error.localizedDescription
-    }
-    
-    func nativeWillLeaveApplication(_ nativeAd: APNativeAd!) {
-        // 광고 클릭 후 이벤트 발생
-    }
-}
 ````
 
 ## 에러코드
