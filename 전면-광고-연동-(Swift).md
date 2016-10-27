@@ -76,7 +76,9 @@ class ViewController: UIViewController, APInterstitialDelegate {
         ...
 
         // 델리게이트 등록
-        self.interstitial.delegate = self
+        interstitial.delegate = self
+        // 광고 요청
+        interstitial.load()
     }
 
     // MARK: - APInterstitial delegates
