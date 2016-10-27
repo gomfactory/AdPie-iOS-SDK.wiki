@@ -7,24 +7,24 @@
 
 **AppDelegate.swift**
 ```swift
-    import UIKit
-    import AdPieSDK
+import UIKit
+import AdPieSDK
 
-    @UIApplicationMain
-    class AppDelegate: UIResponder, UIApplicationDelegate {
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
 
-        var window: UIWindow?
+    var window: UIWindow?
 
-        func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
-            // SDK 초기화
-            AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
+        // SDK 초기화
+        AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
         
-            return true
-        }
-
-        ...
+        return true
     }
+
+    ...
+}
 ```
 ## Step 3 : 레이아웃 관련 설정
 ### 1. 광고요소 선택
@@ -44,12 +44,16 @@
 ![네이티브 광고의 xib 파일](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_native_xib_1.png)
 * 네이티브 광고 템플릿 파일인 [AdPieNativeAdView.xib](https://github.com/gomfactory/AdPie-iOS-SDK/blob/master/AdPieSwiftSample/AdPieSwiftSample/AdPieNativeAdView.xib)를 참고하여 원하는 형태로 레이아웃을 구성한다.
 
-## Step 4 : 광고 요청과 표출
+## Step 4 : 광고 요청
 * [사이트](http://my.adpies.com)에서 발급받은 Slot ID를 입력한다.
 * 광고 호출에 대한 콜백이 필요하기에 델리게이트를 등록하며, 자세한 사항은 하단을 참고한다.
 
 **ViewContorller.swift**
 ```swift
+class NativeAdViewController: UIViewController, APNativeDelegate {
+    
+    var nativeAd: APNativeAd!
+
     - (void)viewDidLoad {
         ...
 
@@ -62,16 +66,34 @@
         nativeAd.load()
     }
 
+    ...
+}
+```
+## Step 5 : 광고 표출 (광고 이벤트 수신)
+* 광고 호출에 대한 콜백을 받을 수 있다.
+* ViewController.swift 에서 APNativeDelegate 프로토콜을 선언해야 한다.
+* 네이티브광고 객체에 델리게이트를 등록한다.
+* 델리게이트의 메소드 중 성공, 실패에 대한 부분은 required 로 할당이 필요하며, 그 외 optional 부분은 사용하지 않는다면 할당하지 않아도 된다.
+* 광고를 성공적으로 수신한다면, 앞서 생성한 xib 파일을 통해 광고뷰(APNativeAdView)를 생성한다.
+* nativeAdView.fillAd 메소드를 호출하여 광고뷰에 광고 데이터를 채운다.
+
+**ViewContorller.swift**
+```swift
+import UIKit
+import AdPieSDK
+
+class ViewController: UIViewController, APNativeDelegate {
+
     // MARK: - APNative delegates
 
     func nativeDidLoad(_ nativeAd: APNativeAd!) {
-        // 광고 수신 성공
+        // 광고 요청 완료 후 이벤트 발생 (성공)
         
         // 네이티브 광고뷰 생성 및 추가
         let nativeAdView = Bundle.main.loadNibNamed("AdPieNativeAdView", owner: nil, options: nil)?[0] as! APNativeAdView
         view.addSubview(nativeAdView)
-        
-        // 제약 생성 및 적용
+       
+        // 제약 생성 및 적용 
         var viewDictionary = [String: AnyObject]()
         viewDictionary["nativeAdView"] = nativeAdView
             
@@ -87,79 +109,25 @@
             nativeAdView.removeFromSuperview()
         }
     }
-```
-
-## 광고 이벤트
-* 광고 호출에 대한 콜백을 받을 수 있다.
-* ViewController.swift 에서 APNativeDelegate 프로토콜을 선언해야 한다.
-* 네이티브광고 객체에 델리게이트를 등록한다.
-* 델리게이트의 모든 메소드는 optional 로 사용하지 않는 메소드가 있다면 할당하지 않아도 된다.
-* 광고를 성공적으로 수신한다면, 앞서 생성한 xib 파일을 통해 광고뷰(APNativeAdView)를 생성한다.
-* nativeAdView.fillAd 메소드를 호출하여 광고뷰에 광고 데이터를 채운다.
-
-**ViewContorller.swift**
-```swift
-    import UIKit
-    import AdPieSDK
-
-    class ViewController: UIViewController, APNativeDelegate {
-
-        // MARK: - APNative delegates
-
-        func nativeDidLoad(_ nativeAd: APNativeAd!) {
-            // 광고 요청 완료 후 이벤트 발생
-        
-            // 네이티브 광고뷰 생성 및 추가
-            let nativeAdView = Bundle.main.loadNibNamed("AdPieNativeAdView", owner: nil, options: nil)?[0] as! APNativeAdView
-            view.addSubview(nativeAdView)
-       
-            // 제약 생성 및 적용 
-            var viewDictionary = [String: AnyObject]()
-            viewDictionary["nativeAdView"] = nativeAdView
-            
-            view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "H:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
-        
-            view.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:|[nativeAdView]|", options: [], metrics: nil, views: viewDictionary))
-        
-            // 광고뷰에 데이터 표출
-            if nativeAdView.fillAd(nativeAd.getData()) {
-                // 광고 클릭 이벤트 수신을 위해 등록
-                nativeAd.registerView(forInteraction: nativeAdView)
-            } else {
-                nativeAdView.removeFromSuperview()
-            }
-        }
     
-        func nativeDidFail(toLoad nativeAd: APNativeAd!, withError error: Error!) {
-            // 광고 요청 실패 후 이벤트 발생
-            // error code : error._code
-            // error message : error.localizedDescription
-        }
-    
-        func nativeWillLeaveApplication(_ nativeAd: APNativeAd!) {
-            // 광고 클릭 후 이벤트 발생
-        }
+    func nativeDidFail(toLoad nativeAd: APNativeAd!, withError error: Error!) {
+        // 광고 요청 실패 후 이벤트 발생
+        // error code : error._code
+        // error message : error.localizedDescription
     }
+    
+    func nativeWillLeaveApplication(_ nativeAd: APNativeAd!) {
+        // 광고 클릭 후 이벤트 발생
+    }
+}
 ````
 
 ## 에러코드
 * [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C) 를 통해 광고 실패에 대한 이유를 알 수 있다.
 
 ## 타겟팅 적용 (옵션)
-* 타겟팅 적용으로 보다 높은 수익을 얻을 수 있다.
-* 형태 : 성별, 위치, 출생일
-```swift
-    {
-        // 성별 (남성 : AP_GENDER_MALE, 여성 : AP_GENDER_FEMALE, 알수없음 : AP_GENDER_UNKNOWN)
-        APTargetingData.sharedInstance().gender = AP_GENDER_FEMALE
-        // 출생일 (YYYYMMDD)
-        APTargetingData.sharedInstance().yearOfBirthday = 19700101
-        // 위치 (위도)
-        APTargetingData.sharedInstance().latitude = self.currentLocation.coordinate.latitude
-        // 위치 (경도)
-        APTargetingData.sharedInstance().longitude = self.currentLocation.coordinate.longitude
-    }
-```
+* [타겟팅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%83%80%EA%B2%9F%ED%8C%85) 적용으로 보다 높은 수익을 얻을 수 있다.
+
 ## 결과 (샘플)
 ![네이티브 샘플](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_native_sample2.png)
 
