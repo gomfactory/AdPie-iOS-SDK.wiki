@@ -56,7 +56,7 @@ class ViewController: UIViewController, APInterstitialDelegate {
 }
 ```
 
-## Step 3 : 광고 표출 (광고 이벤트 수신)
+## Step 4 : 광고 표출 (광고 이벤트 수신)
 * 광고 호출에 대한 콜백을 받을 수 있다.
 * ViewController.swift 에서 APInterstitialDelegate 프로토콜을 선언해야 한다.
 * 전면광고 객체에 델리게이트를 등록한다.
