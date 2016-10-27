@@ -136,11 +136,11 @@ override func viewDidLayoutSubviews() {
 }
 ```
 
-## 광고 이벤트 (옵션)
+## 광고 이벤트
 * 광고 호출에 대한 콜백을 받을 수 있다.
 * ViewContorller.swift 에서 APAdViewDelegate 프로토콜을 선언해야 한다.
 * 광고뷰에 델리게이트를 등록한다.
-* 델리게이트의 모든 메소드는 optional 로 사용하지 않는다면 할당하지 않아도 된다.
+* 델리게이트의 메소드 중 성공, 실패에 대한 부분은 required 로 할당이 필요하며, 그 외 optional 부분은 사용하지 않는다면 할당하지 않아도 된다.
 
 **ViewContorller.swift**
 ```swift
@@ -178,7 +178,7 @@ class ViewContorller: UIViewController, APAdViewDelegate {
 ## 에러코드
 * [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C) 를 통해 광고 실패에 대한 이유를 알 수 있다.
 
-## 타겟팅 적용 (옵션)
+## 타겟팅 적용
 * [타겟팅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%83%80%EA%B2%9F%ED%8C%85) 적용으로 보다 높은 수익을 얻을 수 있다.
 
 ## 샘플 코드
