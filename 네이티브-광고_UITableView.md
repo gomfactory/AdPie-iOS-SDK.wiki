@@ -90,79 +90,6 @@
 
 }
 
-#pragma mark - Table view data source
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 1;
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [self.itemsArray count];
-}
-
-- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    
-    if([[self.itemsArray objectAtIndex:indexPath.row] isKindOfClass:[APNativeAdData class]] == YES){
-        
-        BOOL isValidLayout = NO;
-        
-        NSString *cellIdentifier = @"AdPieTableViewCell";
-        
-        if(self.adViewDictionary){
-            id cell = [self.adViewDictionary objectForKey:[NSString stringWithFormat:@"%@_%d", cellIdentifier, (int)indexPath.row]];
-            
-            if(cell && [cell isKindOfClass:[AdPieTableViewCell class]]){
-                if(((AdPieTableViewCell *)cell).nativeAdView){
-                    isValidLayout = ((AdPieTableViewCell *)cell).nativeAdView.isValidLayout;
-                }
-            }
-        }
-        
-        if(isValidLayout){
-            if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 8.0) {
-                // ios 8+
-                return UITableViewAutomaticDimension;
-            }else{
-                // 광고 형태와 사이즈에 따라 수정
-                return 300;
-            }
-        }else{
-            return 0;
-        }
-    }else{
-        if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 8.0) {
-                // ios 8+
-                return UITableViewAutomaticDimension;
-        }else{
-                return self.tableView.rowHeight;
-        }
-    }
-}
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    
-    if([[self.itemsArray objectAtIndex:indexPath.row] isKindOfClass:[APNativeAdData class]] == YES){
-        NSString *cellIdentifier = @"AdPieTableViewCell";
-        AdPieTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier forIndexPath:indexPath];
-        
-        [self.adViewDictionary setObject:cell forKey:[NSString stringWithFormat:@"%@_%d", cellIdentifier, (int)indexPath.row]];
-        
-        APNativeAdData *nativeAdData = [self.itemsArray objectAtIndex:indexPath.row];
-        
-        // 광고뷰에 데이터 표출
-        if ([cell.nativeAdView fillAd:nativeAdData]) {
-        // 광고 클릭 이벤트 수신을 위해 등록
-            [self.nativeAd registerViewForInteraction:cell.nativeAdView];
-        }
-        
-        return cell;
-    }else{
-        NSString *cellIdentifier = @"SimpleTableViewCell";
-        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier forIndexPath:indexPath];
-        
-        return cell;
-    }
-}
-
 ```
 
 ## 광고 이벤트
@@ -185,6 +112,31 @@
 
 **ViewController.m**
 ````objective-c
+
+#pragma mark - Table view data source
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    
+    if([[self.itemsArray objectAtIndex:indexPath.row] isKindOfClass:[APNativeAdData class]] == YES){
+        NSString *cellIdentifier = @"AdPieTableViewCell";
+        AdPieTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier forIndexPath:indexPath];
+        
+        [self.adViewDictionary setObject:cell forKey:[NSString stringWithFormat:@"%@_%d", cellIdentifier, (int)indexPath.row]];
+        
+        APNativeAdData *nativeAdData = [self.itemsArray objectAtIndex:indexPath.row];
+        
+        // 광고뷰에 데이터 표출
+        if ([cell.nativeAdView fillAd:nativeAdData]) {
+        // 광고 클릭 이벤트 수신을 위해 등록
+            [self.nativeAd registerViewForInteraction:cell.nativeAdView];
+        }
+        
+        return cell;
+    }else{
+        // 컨텐츠 표출
+    }
+}
+
 #pragma mark APNativeAd delegates
 
 - (void)nativeDidLoadAd:(APNativeAd *)nativeAd {
