@@ -23,3 +23,26 @@
 
 @end
 ```
+
+### Swift
+**AppDelegate.swift**
+```swift
+import UIKit
+import AdPieSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+
+        // SDK 초기화
+        AdPieSDK.sharedInstance().initWithMediaId("YOUR_MEDIA_ID")
+        
+        return true
+    }
+
+    ...
+}
+```
