@@ -50,17 +50,41 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 **ViewContorller.swift**
 ```swift
-- (void)viewDidLoad {
-    ...
+import UIKit
+import AdPieSDK
 
-    // Slot ID 입력
-    nativeAd = APNativeAd(slotId: "YOUR_SLOT_ID_HERE")
-    // 델리게이트 등록
-    nativeAd.delegate = self
+class ViewController: UITableViewController, APNativeDelegate {
+    
+    var nativeAd: APNativeAd!
+
+    var itemsArray: NSMutableArray!
+    var adViewDictionary: NSMutableDictionary!
+    var adRowIndex: Int!
+
+    - (void)viewDidLoad {
+        ...
+
+        // 광고가 존재하는 테이블뷰 셀을 저장하기 위해 생성
+        adViewDictionary = NSMutableDictionary()
         
-    // 광고 요청
-    nativeAd.load()
+        // 광고의 테이블 인덱스
+        adRowIndex = 10
+        
+        // 광고를 위한 xib 파일 등록
+        tableView.register(UINib.init(nibName: "AdPieTableViewCell", bundle: nil), forCellReuseIdentifier: "AdPieTableViewCell")
+        
+        // 광고 객체 생성 (Slot ID 입력)
+        nativeAd = APNativeAd(slotId: "YOUR_SLOT_ID_HERE")
+        // 델리게이트 등록
+        nativeAd.delegate = self
+        
+        // 광고 요청
+        nativeAd.load()
+    }
+
+    ...
 }
+
 ```
 
 ## Step 4 : 광고 표출 (광고 이벤트 수신)
@@ -76,14 +100,50 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 import UIKit
 import AdPieSDK
 
-class ViewController: UIViewController, APNativeDelegate {
+class ViewController: UITableViewController, APNativeDelegate {
+
+    // MARK: - Table view data source
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
+        if itemsArray.object(at: indexPath.row) is APNativeAdData {
+
+            // 광고 노출
+
+            let cellIdentifier = "AdPieTableViewCell"
+            let cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier, for: indexPath) as! AdPieTableViewCell
+            
+            adViewDictionary?[String(format: "%@_%d", cellIdentifier,indexPath.row)] = cell
+            
+            let nativeAdData = itemsArray.object(at: indexPath.row) as? APNativeAdData
+            
+            // 광고뷰에 데이터 표출
+            if cell.nativeAdView.fillAd(nativeAdData) {
+                // 광고 클릭 이벤트 수신을 위해 등록
+                nativeAd.registerView(forInteraction: cell.nativeAdView)
+            }
+            
+            return cell
+            
+        } else {
+            // 컨텐츠 표출
+        }
+}
 
     // MARK: - APNative delegates
 
     func nativeDidLoad(_ nativeAd: APNativeAd!) {
         // 광고 요청 완료 후 이벤트 발생 (성공)
         
-            
+        if nativeAd.nativeAdData != nil {
+            if itemsArray.object(at: adRowIndex) is APNativeAdData {
+                itemsArray.replaceObject(at: adRowIndex, with: nativeAd.nativeAdData)
+            } else {
+                itemsArray.insert(nativeAd.nativeAdData, at: adRowIndex)
+            }
+        }
+        
+        tableView.reloadData()
     }
     
     func nativeDidFail(toLoad nativeAd: APNativeAd!, withError error: Error!) {
