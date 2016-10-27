@@ -128,7 +128,7 @@ class ViewController: UITableViewController, APNativeDelegate {
         } else {
             // 컨텐츠 표출
         }
-}
+    }
 
     // MARK: - APNative delegates
 
