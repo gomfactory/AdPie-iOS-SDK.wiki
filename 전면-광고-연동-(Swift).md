@@ -31,7 +31,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 * ViewController에 광고 요청을 위한 객체를 생성한다.
 * [사이트](http://my.adpies.com)에서 발급받은 Slot ID를 입력한다.
 * 광고 요청과 표출로 메소드가 각각 나누어져 있기에, 요청을 미리하고 표출을 필요할 때 한다.(Preload)
-* 광고를 요청하기 위해서는 `load`를 호출하고, 표출하기 위해서는 `presentFromRootViewController:`를 호출한다.
 
 **ViewController.swift**
 ```swift
@@ -61,6 +60,7 @@ class ViewController: UIViewController, APInterstitialDelegate {
 * ViewController.swift 에서 APInterstitialDelegate 프로토콜을 선언해야 한다.
 * 전면광고 객체에 델리게이트를 등록한다.
 * 델리게이트의 메소드 중 성공, 실패에 대한 부분은 required 로 할당이 필요하며, 그 외 optional 부분은 사용하지 않는다면 할당하지 않아도 된다.
+* 광고를 요청하기 위해서는 `load()`를 호출하고, 표출하기 위해서는 `present(fromRootViewController:)`를 호출한다.
 
 **ViewContorller.swift**
 ```swift
