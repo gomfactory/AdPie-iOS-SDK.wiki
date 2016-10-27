@@ -44,7 +44,7 @@
 ![네이티브 광고의 xib 파일](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_native_xib_2.png)
 * 네이티브 광고 템플릿 파일인 [AdPieTableViewCell.xib](https://github.com/gomfactory/AdPie-iOS-SDK/blob/master/AdPieSample/AdPieSample/AdPieTableViewCell.xib)를 참고하여 원하는 형태로 레이아웃을 구성한다.
 
-## Step 4 : 광고 요청과 표출
+## Step 4 : 광고 요청
 * [사이트](http://my.adpies.com)에서 발급받은 Slot ID를 입력한다.
 * 광고 호출에 대한 콜백이 필요하기에 델리게이트를 등록하며, 자세한 사항은 하단을 참고한다.
 
@@ -54,7 +54,7 @@
 #import "AdPieTableViewCell.h"
 #import <UIKit/UIKit.h>
 
-@interface NativeAdTableViewController : UITableViewController <UITableViewDataSource, APNativeDelegate>
+@interface NativeAdTableViewController : UITableViewController <APNativeDelegate>
 
 @property(strong, nonatomic) APNativeAd *nativeAd;
 
@@ -88,21 +88,6 @@
     // 광고 요청
     [self.nativeAd load];
 
-}
-
-#pragma mark APNativeAd delegates
-- (void)nativeDidLoadAd:(APNativeAd *)nativeAd {
-    // 광고 수신 성공
-
-    if(nativeAd.getNativeAdData){
-        if([[self.itemsArray objectAtIndex:self.adRowIndex] isKindOfClass:[APNativeAdData class]] == YES){
-            [self.itemsArray replaceObjectAtIndex:self.adRowIndex withObject:nativeAd.getNativeAdData];
-        }else{
-            [self.itemsArray insertObject:nativeAd.getNativeAdData atIndex:self.adRowIndex];
-        }
-    }
-    
-    [self.tableView reloadData];
 }
 
 #pragma mark - Table view data source
@@ -204,7 +189,15 @@
 
 - (void)nativeDidLoadAd:(APNativeAd *)nativeAd {
     // 광고 요청 완료 후 이벤트 발생
-
+    if(nativeAd.getNativeAdData){
+        if([[self.itemsArray objectAtIndex:self.adRowIndex] isKindOfClass:[APNativeAdData class]] == YES){
+            [self.itemsArray replaceObjectAtIndex:self.adRowIndex withObject:nativeAd.getNativeAdData];
+        }else{
+            [self.itemsArray insertObject:nativeAd.getNativeAdData atIndex:self.adRowIndex];
+        }
+    }
+    
+    [self.tableView reloadData];
 }
 
 - (void)nativeDidFailToLoadAd:(APNativeAd *)nativeAd
@@ -223,7 +216,7 @@
 ## 에러코드
 * [에러코드](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%97%90%EB%9F%AC%EC%BD%94%EB%93%9C) 를 통해 광고 실패에 대한 이유를 알 수 있다.
 
-## 타겟팅 적용 (옵션)
+## 타겟팅 적용
 * [타겟팅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%83%80%EA%B2%9F%ED%8C%85) 적용으로 보다 높은 수익을 얻을 수 있다.
 
 ## 결과 (샘플)
