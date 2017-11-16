@@ -42,7 +42,7 @@
 * 체크한 유형은 XIB 파일에 필수로 들어가야 광고를 성공적으로 받아볼 수 있다.
 
 ### 2. xib 파일에 광고의 요소 배치
-* 아래의 예시는 광고의 요소(아이콘, 제목, 설명, 메인)이 놓여질 형태를 나타낸 것으로, 광고를 보여줄 xib 파일을 작성한다.
+* 아래의 예시는 광고의 요소(아이콘, 제목, 설명, 메인, 액션버튼)이 놓여질 형태를 나타낸 것으로, 광고를 보여줄 xib 파일을 작성한다.
 ![네이티브 광고의 xib 파일](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_native_xib_2.png)
 * 네이티브 광고 템플릿 파일인 [AdPieTableViewCell.xib](https://github.com/gomfactory/AdPie-iOS-SDK/blob/master/AdPieSample/AdPieSample/AdPieTableViewCell.xib)를 참고하여 원하는 형태로 레이아웃을 구성한다.
 
