@@ -12,12 +12,14 @@
 * [네이티브 광고 연동(UITableView)](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EA%B4%91%EA%B3%A0_UITableView)
 
 ## 광고 연동 (Swift Integration - Swift3.0)
+
 * [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
 * [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
 * [네이티브 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EA%B4%91%EA%B3%A0-(Swift))
 * [네이티브 광고 연동(UITableView)](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EA%B4%91%EA%B3%A0_UITableView-(Swift))
 
 ## 미디에이션 (Mediation)
+
 * [모펍(MoPub) - JavaScript](https://github.com/gomfactory/AdPie-Web-SDK/wiki/%EB%AA%A8%ED%8E%8D(MoPub)-%EB%AF%B8%EB%94%94%EC%97%90%EC%9D%B4%EC%85%98-(JavaScript-Tag))
 
 ## 공통
