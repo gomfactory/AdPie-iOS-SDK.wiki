@@ -15,6 +15,7 @@
 - AdPieNativeAdAdapter
 - AdPieNativeAdRenderer
 - `AdPieNativeCustomEvent` : 모펍 미디에이션을 위한 네이티브용 CustomEvent 클래스
+![Import Adapter Guide](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_mopub_customevent_adpater.png)
 
 ## Step 3 : 미디에이션 등록(Custom Event)
 * 아래의 절차대로 진행을 해야 하며, 자세한 사항은 [Custom Event](https://developers.mopub.com/docs/android/custom-events) 를 확인한다.
