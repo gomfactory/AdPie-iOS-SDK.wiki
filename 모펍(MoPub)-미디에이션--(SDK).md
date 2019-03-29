@@ -17,7 +17,31 @@
 - `AdPieNativeCustomEvent` : 모펍 미디에이션을 위한 네이티브용 CustomEvent 클래스
 ![Import Adapter Guide](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_mopub_customevent_adapter.png)
 
-## Step 3 : 미디에이션 등록(Custom Event)
+## Step 3 : 광고 요청 관련 코드 적용 (네이티브 광고만 해당)
+
+* 네이티브 광고 랜더링을 위해서 `AdPieNativeAdRenderer` 를 통해 생성된 MPNativeAdRendererConfiguration 객체를 배열에 추가해야 광고가 정상 노출된다.
+```objective-c
+- (void) loadAd {
+    // MoPub Renderer Settings
+    MPStaticNativeAdRendererSettings *settings = [[MPStaticNativeAdRendererSettings alloc] init];
+    settings.renderingViewClass = [YourNativeAdView class];
+    MPNativeAdRendererConfiguration *config = [MPStaticNativeAdRenderer 
+    rendererConfigurationWithRendererSettings:settings];
+
+    // AdPie Renderer Settings
+    MPStaticNativeAdRendererSettings *adpieRendererSettings = [[MPStaticNativeAdRendererSettings alloc] init];
+    adpieRendererSettings.renderingViewClass = [YourNativeAdView class];
+    MPNativeAdRendererConfiguration *adpieRendererConfig = [AdPieNativeAdRenderer 
+    rendererConfigurationWithRendererSettings:settings];
+
+    NSArray* configurations = @[config, adpieRendererConfig];
+
+    MPNativeAdRequest *adRequest = [MPNativeAdRequest requestWithAdUnitIdentifier:@"YOUR_AD_UNIT_ID" 
+    rendererConfigurations:configurations];
+}
+```
+
+## Step 4 : 미디에이션 등록(Custom Event)
 * 아래의 절차대로 진행을 해야 하며, 자세한 사항은 [Custom Event](https://developers.mopub.com/docs/android/custom-events) 를 확인한다.
 * 1) [모펍](https://app.mopub.com) 사이트 통해 로그인을 한다.
 * 2) **Networks** 탭을 클릭한다.
