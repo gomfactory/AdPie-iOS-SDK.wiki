@@ -9,16 +9,13 @@
 ## Step 2 : Custom Event 클래스 추가
 * 프로젝트 설정에서 다운로드한 [`AdPie-iOS-SDK-master.zip`](https://github.com/gomfactory/AdPie-iOS-SDK/archive/master.zip) 파일내에서 `MediationAdapter/MoPubAdapter` 의 class 파일(.h 와 .m)을 프로젝트에 복사를 진행한다.
 - AdPieAdapterConfiguration
-- AdPieBannerCustomEvent
+- `AdPieBannerCustomEvent` : 모펍 미디에이션을 위한 띠배너용 CustomEvent 클래스
 - AdPieConfig
-- AdPieInterstitialCustomEvent
+- `AdPieInterstitialCustomEvent` : 모펍 미디에이션을 위한 전면배너용 CustomEvent 클래스
 - AdPieNativeAdAdapter
 - AdPieNativeAdRenderer
-- AdPieNativeCustomEvent
-
-* `AdPieBannerCustomEvent` : 모펍 미디에이션을 위한 띠배너용 CustomEvent 클래스
-* `AdPieInterstitialCustomEvent` : 모펍 미디에이션을 위한 전면배너용 CustomEvent 클래스
-* `AdPieNativeCustomEvent` : 모펍 미디에이션을 위한 네이티브용 CustomEvent 클래스
+- `AdPieNativeCustomEvent` : 모펍 미디에이션을 위한 네이티브용 CustomEvent 클래스
+![Import Adapter Guide](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_mopub_customevent_adpater.png)
 
 ## Step 3 : 미디에이션 등록(Custom Event)
 * 아래의 절차대로 진행을 해야 하며, 자세한 사항은 [Custom Event](https://developers.mopub.com/docs/android/custom-events) 를 확인한다.
