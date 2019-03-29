@@ -11,7 +11,7 @@
 * [네이티브 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EA%B4%91%EA%B3%A0)
 * [네이티브 광고 연동(UITableView)](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EA%B4%91%EA%B3%A0_UITableView)
 
-## 광고 연동 (Swift Integration - Swift3.0)
+## 광고 연동 (Swift Integration)
 
 * [배너 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EB%B0%B0%EB%84%88-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
 * [전면 광고 연동](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%EC%A0%84%EB%A9%B4-%EA%B4%91%EA%B3%A0-%EC%97%B0%EB%8F%99-(Swift))
