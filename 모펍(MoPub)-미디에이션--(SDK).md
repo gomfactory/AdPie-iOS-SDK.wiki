@@ -42,7 +42,7 @@
 ```
 
 ## Step 4 : 미디에이션 등록(Custom Event)
-* 아래의 절차대로 진행을 해야 하며, 자세한 사항은 [Custom Event](https://developers.mopub.com/docs/android/custom-events) 를 확인한다.
+* 아래의 절차대로 진행을 해야 하며, 자세한 사항은 [Custom Event](https://developers.mopub.com/docs/ios/custom-events) 를 확인한다.
 * 1) [모펍](https://app.mopub.com) 사이트 통해 로그인을 한다.
 * 2) **Networks** 탭을 클릭한다.
 * 3) **New Network** 버튼을 클릭하여 팝업창을 띄운다.
