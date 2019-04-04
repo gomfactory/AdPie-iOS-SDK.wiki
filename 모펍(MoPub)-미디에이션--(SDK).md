@@ -4,7 +4,7 @@
 
 ## Step 1 : 준비
 * 연동하려는 앱이 MoPub 계정에 등록되어 있으며, MoPub SDK와 연동되어 있어야 한다.
-* 연동하려는 앱이 AdPie 계정에 등록되어 있어야 하며, [프로젝트 설정](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EC%A0%95)을 통해 AdPie 광고 연동을 위한 준비를 한다.
+* 연동하려는 앱이 AdPie 계정에 등록되어 있으며, [프로젝트 설정](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EC%A0%95)을 통해 AdPie 광고 연동을 위한 준비를 한다.
 
 ## Step 2 : Custom Event 클래스 추가
 * 프로젝트 설정에서 다운로드한 [`AdPie-iOS-SDK-master.zip`](https://github.com/gomfactory/AdPie-iOS-SDK/archive/master.zip) 파일내에서 `MediationAdapter/MoPubAdapter` 의 class 파일(.h 와 .m)을 프로젝트에 복사를 진행한다.
