@@ -182,4 +182,4 @@ class ViewContorller: UIViewController, APAdViewDelegate {
 * [타겟팅](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/%ED%83%80%EA%B2%9F%ED%8C%85) 적용으로 보다 높은 수익을 얻을 수 있다.
 
 ## 샘플 코드
-* [샘플 프로젝트](https://github.com/gomfactory/AdPie-iOS-SDK/tree/master/AdPieSwiftSample) 를 통해 샘플 코드를 확인할 수 있다.
+* 샘플 프로젝트 [download](https://github.com/gomfactory/AdPie-iOS-SDK/archive/master.zip) 를 통해 샘플 코드를 확인할 수 있다.
