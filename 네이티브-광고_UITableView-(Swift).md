@@ -167,4 +167,4 @@ class ViewController: UITableViewController, APNativeDelegate {
 ![네이티브 샘플](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_native_sample3.png)
 
 ## 샘플 코드
-* [샘플 프로젝트](https://github.com/gomfactory/AdPie-iOS-SDK/tree/master/AdPieSwiftSample) 를 통해 샘플 코드를 확인할 수 있다.
+* 샘플 프로젝트 [download](https://github.com/gomfactory/AdPie-iOS-SDK/archive/master.zip) 를 통해 샘플 코드를 확인할 수 있다.
