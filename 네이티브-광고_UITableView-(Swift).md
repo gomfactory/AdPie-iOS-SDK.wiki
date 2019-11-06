@@ -30,7 +30,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ### 1. 광고요소 선택
 * 네이티브 광고의 요소 (**`① 아이콘`** **`② 제목`** **`③ 설명`** **`④ 메인`** `⑤ 액션버튼`) 중 사용할 요소를 미리 결정한다.
 * 단, `① 아이콘` `② 제목` `③ 설명` `④ 메인` 중 최소 하나는 필수적으로 들어가야 하며, 선택한 요소에 따라 광고 물량에 차이가 발생한다.
-* [WiderPlanet](http://www.widerplanet.com)을 통한 네이티브 광고는 현재 `④ 메인` 만 지원하고 있다.
 * `⑤ 액션버튼` 이 없을 때보다 있을 때 CTR이 높게 나오기에 가능한 넣는 것을 추천한다.
 * `⑥ 옵트아웃` 은 자동으로 우측 상단에 붙이고 있기에 텍스트 영역과 겹치지 않도록 고려해야 한다. (옵트아웃 이미지 크기 : 20, 상단 및 우측 여백 : 5)
 ![네이티브 샘플](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/ios_sdk_native_sample.png)
