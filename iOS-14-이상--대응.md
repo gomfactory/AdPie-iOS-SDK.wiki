@@ -25,7 +25,7 @@
 ```
 
 ### Step 2:코드 수정 (권한 요청)
-* 기존에 애드파이 SDK 초기화 하는 부분 하기 전에 ATT 알림을 통한 권한을 요청한다.
+* 기존에 애드파이 SDK 초기화 하기 전에 ATT 알림을 통한 권한을 요청한다.
 * 권한 요청 관련 메소드로 [requestTrackingAuthorizationWithCompletionHandler:](https://developer.apple.com/documentation/apptrackingtransparency/attrackingmanager/3547037-requesttrackingauthorization) 호출을 사용한다.
 * 앞서 설명한 Info.plist 파일에 설명 문구를 추가하지 않으면 Crash가 발생하니 유의해야 한다.
 
