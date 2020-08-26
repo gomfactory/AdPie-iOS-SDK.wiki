@@ -10,6 +10,7 @@
 
 ### Info.plist 파일 적용 (권한 사용에 대한 설명 문구)
 * `Info.plist` 파일에 `NSUserTrackingUsageDescription` 키와 권한 사용에 대한 동의를 구하는 메시지를 추가한다.
+![ATT 설명 문구 설정](https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_setting.png)
 
 (Exmaple - English)
 ```xml
@@ -17,10 +18,14 @@
 <string>This identifier will be used to deliver personalized ads to you.</string>
 ```
 
+![ATT 알림 샘플 (English)](https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_eng.png)
+
 (Example - 한글)
 ```xml
 <key>NSUserTrackingUsageDescription</key>
 <string>개인 맞춤 광고를 게재하는 데 사용됩니다.</string>
+
+![ATT 알림 샘플 (한글)](https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_kor.png)
 ```
 
 ### 코드 수정 (권한 요청)
