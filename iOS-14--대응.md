@@ -8,9 +8,9 @@
 * iOS 14 이상에서 IDFA 와 같은 식별자에 대한 액세스 및 사용에 대한 권한을 요청하려면 ATT (AppTrackingTransparency) 알림을 사용해야 한다.
 * 자세한 내용은 아래의 단계에 따라 진행해야 한다.
 
-### Info.plist 파일 적용 (권한 사용에 대한 설명 문구)
+### Step 1:Info.plist 파일 적용 (권한 사용에 대한 설명 문구)
 * `Info.plist` 파일에 `NSUserTrackingUsageDescription` 키와 권한 사용에 대한 동의를 구하는 메시지를 추가한다.
-![ATT 설명 문구 설정](https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_setting.png)
+<img src="https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_setting.png" alt="ATT 설명 문구 설정" width="700px" />
 
 (Exmaple - English)
 ```xml
@@ -18,17 +18,13 @@
 <string>This identifier will be used to deliver personalized ads to you.</string>
 ```
 
-![ATT 알림 샘플 (English)](https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_eng.png)
-
 (Example - 한글)
 ```xml
 <key>NSUserTrackingUsageDescription</key>
 <string>개인 맞춤 광고를 게재하는 데 사용됩니다.</string>
 ```
 
-![ATT 알림 샘플 (한글)](https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_kor.png)
-
-### 코드 수정 (권한 요청)
+### Step 2:코드 수정 (권한 요청)
 * 기존에 애드파이 SDK 초기화 하는 부분 하기 전에 ATT 알림을 통한 권한을 요청한다.
 * 권한 요청 관련 메소드로 [requestTrackingAuthorizationWithCompletionHandler:](https://developer.apple.com/documentation/apptrackingtransparency/attrackingmanager/3547037-requesttrackingauthorization) 호출을 사용한다.
 * 앞서 설명한 Info.plist 파일에 설명 문구를 추가하지 않으면 Crash가 발생하니 유의해야 한다.
@@ -57,3 +53,16 @@
 
 @end
 ```
+
+### 적용화면
+
+<table>
+  <tr>
+    <td>
+      <img src="https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_kor.png" alt="ATT 알림 샘플 (한글)" width="300px" />
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_eng.png" alt="ATT 알림 샘플 (English)" width="300px" />
+    </td>
+   <tr>
+</table>
