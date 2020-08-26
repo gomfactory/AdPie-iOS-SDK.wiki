@@ -24,9 +24,9 @@
 ```xml
 <key>NSUserTrackingUsageDescription</key>
 <string>개인 맞춤 광고를 게재하는 데 사용됩니다.</string>
+```
 
 ![ATT 알림 샘플 (한글)](https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_kor.png)
-```
 
 ### 코드 수정 (권한 요청)
 * 기존에 애드파이 SDK 초기화 하는 부분 하기 전에 ATT 알림을 통한 권한을 요청한다.
