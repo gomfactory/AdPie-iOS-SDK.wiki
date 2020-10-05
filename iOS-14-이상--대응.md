@@ -1,3 +1,7 @@
+```diff
+- 광고 추적 차단 기능 관련하여 애플에서 2021년 초에 도입하는 것으로 연기되어 적용을 미루셔도 됩니다.
+```
+
 ## IDFA (Identifier for Advertisers)
 * iOS 13 이전에는 '광고 추적 제한 (Limit Ad Tracking)'을 활성화하기 전에는 IDFA (Identifier for Advertisers) 값을 가져올 수 있다.
 * iOS 14 부터는 사용자 권한 요청을 통해 사용을 허용한 경우에만 IDFA 값을 가져올 수 있다.
