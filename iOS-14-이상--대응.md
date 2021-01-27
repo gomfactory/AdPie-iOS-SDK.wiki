@@ -1,5 +1,5 @@
 ```diff
-- 광고 추적 차단 기능 관련하여 애플에서 2021년 초에 도입하는 것으로 연기되어 적용을 미루셔도 됩니다.
+- 애플에서 2021년 초에 도입을 연기되어 아직 강제화하지는 않았습니다. 애플 일정에 따라 제재될 수 있으니 미리 구현해두시는 것을 권장드립니다.
 ```
 
 ## IDFA (Identifier for Advertisers)
@@ -16,7 +16,7 @@
 * `Info.plist` 파일에 `NSUserTrackingUsageDescription` 키와 권한 사용에 대한 동의를 구하는 메시지를 추가한다.
 <img src="https://raw.githubusercontent.com/wiki/gomfactory/AdPie-iOS-SDK/image/ios_sdk_att_setting.png" alt="ATT 설명 문구 설정" width="700px" />
 
-(Exmaple - English)
+(Example - English)
 ```xml
 <key>NSUserTrackingUsageDescription</key>
 <string>This identifier will be used to deliver personalized ads to you.</string>
