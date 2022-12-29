@@ -134,8 +134,8 @@ class ViewController: UIViewController, APInterstitialDelegate {
 * SDK v1.3.7 이상에서 동작하며 이전 버전에서는 동작하지 않습니다.
 
 ```swift
-  self.rewardedAd.setUserIdForSSV(userId: "<USER_ID>")
-  self.rewardedAd.setCustomDataForSSV(customData: "<CUSTOM_DATA>")
+  rewardedAd.setUserIdForSSV(userId: "<USER_ID>")
+  rewardedAd.setCustomDataForSSV(customData: "<CUSTOM_DATA>")
 ```
 
 ## 에러코드
