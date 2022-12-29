@@ -128,8 +128,8 @@ class ViewController: UIViewController, APInterstitialDelegate {
   * 대시보드를 통해 Callback URL (SSV URL)이 등록되어 있어야 합니다.
   * 비디오 시청 완료 후 보상 이벤트가 발생해야 합니다.
   * 필요한 경우, 광고 요청 전에 SDK를 통해 USER ID 및 CUSTOM DATA 정보를 설정합니다.
-* 클라이언트에서 설정한 USER ID 와 CUSTOM DATA 정보가 있다면 Callback URL(SSV URL)에 포함되어 호출하도록 적용되어 있습니다.
-  * 해당 설정은 반드시 광고 요청 전에 호출해야 정상적으로 데이터가 SSV URL에 포함됩니다.
+* 클라이언트에서 설정한 USER ID 와 CUSTOM DATA 정보가 있다면 Callback URL (SSV URL)에 포함되어 호출하도록 적용되어 있습니다.
+  * 해당 설정은 반드시 광고 요청 전에 호출해야 정상적으로 데이터가 Callback URL (SSV URL)에 포함됩니다.
 * SDK v1.3.7 이상에서 동작하며 이전 버전에서는 동작하지 않습니다.
 
 ```swift
