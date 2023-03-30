@@ -1,6 +1,9 @@
 ## Google AdMob Mediation
 * 구글 애드몹의 미디에이션 중 하나의 애드 네트워크(Ad Network)로 구성할 수 있다.
 
+## 미디에이션 추가 준비
+* AdPie SDK 버전 1.4.5 이상 
+
 ## Step 1 : Custom Event 클래스 추가
 * 샘플 앱 [다운로드](https://github.com/gomfactory/AdPie-iOS-SDK/archive/master.zip)
 * 샘플 (ObjC, Swift) 디렉토리 > Mediations 디렉토리 > GADMAdapterAdpie 디렉토리가 존재하는지 확인한다. 
