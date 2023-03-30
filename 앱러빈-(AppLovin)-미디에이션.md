@@ -18,6 +18,8 @@
 * 3) 페이지 하단에 있는 **Click here to add a Custom Network**를 클릭한다.
 * 4) Network Type은 **SDK**를 선택하고 Custom Network 이름을 입력한다.
 * 5) iOS Adapter Class Name에 `AppLovinAdPieAdapter`를 입력한다.
+  - AppLovinAdPieAdapter: 배너(Banner), 전면(Interstitial), 보상(Reward), 네이티브(Native) 광고용 클래스
+
 ![image](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/applovin_dashboard_2.png)
 * 6) 저장 (Save)를 클릭한다.
 * 7) [MAX > Mediation > Manage > Ad Units](https://dash.applovin.com/o/mediation/ad_units/) 에서 AdPie를 추가할 Ad Unit을 선택한다.
