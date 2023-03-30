@@ -6,8 +6,8 @@
 
 ## Step 1 : Custom Event 클래스 추가
 * 샘플 앱 [다운로드](https://github.com/gomfactory/AdPie-iOS-SDK/archive/master.zip)
-* 압축 해제 후, Mediations 디렉토리 > GADMAdapterAdpie 디렉토리가 존재하는지 확인한다. 
-* 개발중인 Xcode 프로젝트를 열고, "GADMAdapterAdpie" 디렉토리를 Xcode 프로젝트로 드래그하여 추가한다.
+* 압축 해제 후, Mediations 디렉토리 > AdMobAdapterAdpie 디렉토리가 존재하는지 확인한다. 
+* 개발중인 Xcode 프로젝트를 열고, "AdMobAdapterAdpie" 디렉토리를 Xcode 프로젝트로 드래그하여 추가한다.
 
 ![image](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/xcode_admob_1.png)
 
