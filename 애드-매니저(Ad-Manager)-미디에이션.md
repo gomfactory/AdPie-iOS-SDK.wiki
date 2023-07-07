@@ -49,4 +49,6 @@
 
 > Parameter(선택사항) 정보에는 AdPie에서 발급받은 **Media ID**와 **Slot ID**를 `{"app_id":"Insert_Media_ID", "slot_id":"Insert_Slot_ID"}` 형식으로 입력한다. 
 
-![image](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/admanager_dashboard_1.png)
+![Custom Event](https://github.com/gomfactory/AdPie-iOS-SDK/wiki/image/admob_dashboard_3.png)
+
+
