@@ -1,4 +1,4 @@
-## Google AdManager Mediation
+## Google Ad Manager Mediation
 * 구글 애드 매니저의 미디에이션 중 하나의 애드 네트워크(Ad Network)로 구성할 수 있다.
 
 ## 미디에이션 추가 준비
