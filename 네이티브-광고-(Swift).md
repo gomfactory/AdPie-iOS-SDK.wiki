@@ -55,7 +55,7 @@ class NativeAdViewController: UIViewController, APNativeDelegate {
     
     var nativeAd: APNativeAd!
 
-    - (void)viewDidLoad {
+    override func viewDidLoad() {
         ...
 
         // Slot ID 입력
