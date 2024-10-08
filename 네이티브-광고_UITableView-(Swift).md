@@ -62,7 +62,7 @@ class ViewController: UITableViewController, APNativeDelegate {
     var adViewDictionary: NSMutableDictionary!
     var adRowIndex: Int!
 
-    - (void)viewDidLoad {
+    override func viewDidLoad() {
         ...
 
         // 광고가 존재하는 테이블뷰 셀을 저장하기 위해 생성
